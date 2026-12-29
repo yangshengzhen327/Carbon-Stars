@@ -494,13 +494,7 @@ def find_best_threshold(
                 m["recall"],
             )
         elif mode == "f1":
-            score = (
-                int(constraint_ok),
-                m["f1"],
-                m["accuracy"],
-                m["precision"],
-                m["recall"],
-            )
+            score = (m["f1"],)
         elif mode == "f2":
             score = (
                 int(constraint_ok),
@@ -565,12 +559,7 @@ def build_selection_key(select_by, val_metrics, metric_targets=None):
             float(val_metrics["precision"]),
         )
     if select_by == "val_f1":
-        return (
-            float(val_metrics["f1"]),
-            float(val_metrics["accuracy"]),
-            float(val_metrics["recall"]),
-            float(val_metrics["precision"]),
-        )
+        return (float(val_metrics["f1"]),)
     if select_by == "val_macro":
         return (
             metric_macro(val_metrics),
